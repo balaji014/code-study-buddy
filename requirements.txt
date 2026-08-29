@@ -1,0 +1,6 @@
+# Agent Development Kit - provides Agent, the built-in google_search tool,
+# AgentTool, and the `adk` CLI (adk web / adk run). Pulls in google-genai.
+google-adk>=1.0.0
+
+# Loads .env so GOOGLE_CLOUD_PROJECT and friends are picked up at startup.
+python-dotenv>=1.0.0
