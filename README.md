@@ -16,7 +16,7 @@ Built as a demo for the [codewithailabs](https://youtube.com/@codewithailabs) Yo
 
 | File | What it does |
 |---|---|
-| `code_study_buddy/agent.py` | The agent definition — two tools: `run_python_snippet` (code execution) and a search sub-agent wrapped as an `AgentTool` |
+| `code_study_buddy/agent.py` | The agent definition — two tools: `run_python_code` (code execution) and a `search_docs` sub-agent (Google Search) wrapped as an `AgentTool` |
 | `code_study_buddy/__init__.py` | Makes the folder discoverable by ADK (`from . import agent`) |
 | `code_study_buddy/.env.example` | Template for your API credentials — copy this to `.env` |
 | `requirements.txt` | Python dependencies |
@@ -37,7 +37,7 @@ Built as a demo for the [codewithailabs](https://youtube.com/@codewithailabs) Yo
 ### 1. Clone the repo
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/code-study-buddy.git
+git clone https://github.com/codewithailabs/code-study-buddy.git
 cd code-study-buddy
 ```
 
@@ -79,7 +79,7 @@ cp code_study_buddy/.env.example code_study_buddy/.env
 copy code_study_buddy\.env.example code_study_buddy\.env
 ```
 
-Open `code_study_buddy/.env` and edit it so it looks like this:
+The example file defaults to **Vertex AI**. For the free AI Studio key, open `code_study_buddy/.env` and edit it so it looks like this:
 
 ```env
 GOOGLE_GENAI_USE_VERTEXAI=FALSE
@@ -121,9 +121,9 @@ result = add_numbers(5, "10")
 print(result)
 ```
 
-Watch the **Events** panel on the right — you'll see it call `run_python_snippet`, capture the real traceback, explain the bug, and verify a fix.
+Watch the **Events** panel on the right — you'll see it call `run_python_code`, capture the real traceback, explain the bug, and verify a fix.
 
-Try a second example to see the search tool fire:
+Try a second example to see the `search_docs` tool fire:
 
 ```python
 import pandas as pd
@@ -149,7 +149,7 @@ print(result)
 
 ## Notes on the code-execution tool
 
-`run_python_snippet` runs code on your machine in a subprocess, sandboxed only by a timeout. Only run it on code you trust — don't expose this agent to untrusted public input without adding real sandboxing first.
+`run_python_code` runs code on your machine in a separate Python process with a 30-second timeout. That stops runaway snippets, but it is not a security sandbox. Only run it on code you trust — don't expose this agent to untrusted public input without adding real sandboxing first.
 
 ---
 
